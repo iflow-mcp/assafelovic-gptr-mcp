@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_assafelovic-gptr-mcp"
+version = "0.1.0"
+description = "GPT Researcher MCP Server - Deep web research capabilities for AI assistants"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Assaf Elovic", email = "assaf.elovic@gmail.com"}
+]
+dependencies = [
+    "gpt-researcher>=0.14.0",
+    "python-dotenv",
+    "fastmcp>=2.8.0",
+    "fastapi>=0.103.1",
+    "uvicorn>=0.23.2",
+    "pydantic>=2.3.0",
+    "loguru>=0.7.0",
+    "httpx>=0.24.0",
+    "sseclient-py>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+gptr-mcp = "server:run_server"
+
+[tool.setuptools]
+py-modules = ["server", "utils"]
+
+[tool.setuptools.packages]
+find = {}
